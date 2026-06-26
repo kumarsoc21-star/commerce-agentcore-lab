@@ -1,0 +1,90 @@
+[
+  {
+    "name": "find_products",
+    "description": "Search the Devscraft gift catalog by department, price range, stock, and keywords.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "dept_label": {
+          "type": "string",
+          "description": "Apple, Samsung, Ebooks, Gift Cards, Accessories, or Smart Home"
+        },
+        "min_price": { "type": "number" },
+        "max_price": { "type": "number" },
+        "in_stock_only": { "type": "boolean" },
+        "keywords": { "type": "string" },
+        "limit": { "type": "integer" }
+      }
+    }
+  },
+  {
+    "name": "read_cart",
+    "description": "Read the shopper cart lines and totals.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "shopperRef": { "type": "string" }
+      }
+    }
+  },
+  {
+    "name": "place_in_cart",
+    "description": "Add a catalog item to the shopper cart. Confirm with the shopper first.",
+    "inputSchema": {
+      "type": "object",
+      "required": ["itemSku"],
+      "properties": {
+        "shopperRef": { "type": "string" },
+        "itemSku": { "type": "string" },
+        "cartQty": { "type": "integer" }
+      }
+    }
+  },
+  {
+    "name": "remove_from_cart",
+    "description": "Remove one line from the shopper cart.",
+    "inputSchema": {
+      "type": "object",
+      "required": ["itemSku"],
+      "properties": {
+        "shopperRef": { "type": "string" },
+        "itemSku": { "type": "string" }
+      }
+    }
+  },
+  {
+    "name": "clear_cart",
+    "description": "Remove all lines from the shopper cart.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "shopperRef": { "type": "string" }
+      }
+    }
+  },
+  {
+    "name": "open_support_case",
+    "description": "Open a support ticket for the shopper.",
+    "inputSchema": {
+      "type": "object",
+      "required": ["case_title", "case_body"],
+      "properties": {
+        "shopperRef": { "type": "string" },
+        "case_title": { "type": "string" },
+        "case_body": { "type": "string" },
+        "linked_order_ref": { "type": "string" }
+      }
+    }
+  },
+  {
+    "name": "lookup_policies",
+    "description": "Retrieve Devscraft store policy excerpts for returns, shipping, warranty, and checkout questions.",
+    "inputSchema": {
+      "type": "object",
+      "required": ["question"],
+      "properties": {
+        "question": { "type": "string" }
+      }
+    }
+  }
+]
